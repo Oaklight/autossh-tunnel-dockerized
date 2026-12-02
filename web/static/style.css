@@ -985,8 +985,16 @@ body {
     padding: 8px;
   }
 
+  .header-left {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
   .header-title {
     font-size: 0.9rem;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .header-right {
