@@ -3,7 +3,7 @@
 [![Docker - autossh-tunnel](https://img.shields.io/docker/v/oaklight/autossh-tunnel?sort=semver&label=autossh-tunnel&color=green)](https://hub.docker.com/r/oaklight/autossh-tunnel)
 [![Docker - autossh-tunnel-web-panel](https://img.shields.io/docker/v/oaklight/autossh-tunnel-web-panel?sort=semver&label=autossh-tunnel-web-panel&color=green)](https://hub.docker.com/r/oaklight/autossh-tunnel-web-panel)
 
-[中文版](README_zh.md) | [English](README_en.md)
+[中文版](README_zh.md) | English
 
 ![Web Panel Interface](https://github.com/user-attachments/assets/bb26d0f5-14ee-4289-b809-e48381c05bc1)
 
