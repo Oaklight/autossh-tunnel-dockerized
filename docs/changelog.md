@@ -7,15 +7,27 @@
 
 ## [未发布]
 
+## [v2.4.0] - 2026-12-02
+
 ### 新增
 
 - **`remote_host` 支持 SSH 服务器端口**：配置文件和网页面板支持 `[user@]主机:端口` 及带方括号的 IPv6 `user@[2001:db8::1]:端口`。端口通过 `-p` 传给 `ssh`/`autossh`。
+- **Docker 构建安全 CI**：新增 `docker-safety` 工作流，并加固 `.dockerignore`。
 
 ### 变更
 
 - **移除 `su-exec`**：入口点改用基础镜像已包含的 BusyBox `su` 降权。`PUID`/`PGID` 仍是匹配主机 UID/GID 的受支持方式，因为运行时 UID 在 `/etc/passwd` 中没有条目时 OpenSSH 会退出；Docker `--user` 无法替代该映射。
 - **移除 Web 面板入口点**：Web 面板直接使用 `USER myuser` 和 `CMD ["./app"]`，不再使用入口脚本。
 - **交互认证套接字回退**：`HOME` 不可写时，控制套接字放在 `/tmp/autossh-sockets-<uid>`。
+
+### 修复
+
+- **交互认证提示**：浏览器终端现在为 SSH 提供控制终端，密码和键盘交互（2FA）提示可正常显示并完成认证。
+- **Fork 后 SSH 生命周期**：ws-server 保持 PTY master 打开，直到 `ssh -f` 子进程完成分离，避免 SIGHUP 杀死隧道。
+- **WebSocket 写入**：串行化 WebSocket 并发写入，避免 gorilla/websocket 写入竞态。
+- **只读 SSH 配置下的 ProxyJump**：交互认证使用包装 SSH 配置把 `ControlPath` 重定向到 `/tmp/ssh-control`，`~/.ssh` 只读时嵌套连接仍可用。
+- **本地端口校验**：网页面板的本地端口字段支持 `target-host:port`。
+- **移动端头部溢出**：480px 以下标题以省略号截断，不再产生横向滚动。
 
 ## [v2.3.1] - 2026-03-27
 
