@@ -1,6 +1,6 @@
 # SSH 配置文件配置指南
 
-[中文版](README_ssh_config_zh.md) | [English](README_ssh_config_en.md)
+中文版 | [English](README_ssh_config_en.md)
 
 本指南说明如何配置SSH配置文件（`~/.ssh/config`）以便与autossh-tunnel-dockerized项目配合使用。SSH配置文件对于定义连接参数和确保隧道顺利建立至关重要。
 
